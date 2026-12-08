@@ -157,16 +157,16 @@
         <hr class="divider">
 
         <div class="section">
-            <h3 class="section-title">I. OBJETO DEL CONTRATO</h3>
+            <h3 data-sb="paquete-h" class="section-title">I. OBJETO DEL CONTRATO</h3>
             <div class="section-content">
                 <p class="text-justify">
                     El PRESTADOR se compromete a proporcionar los servicios de fotografía y videografía profesionales para la Boda, conforme al siguiente detalle:
                 </p>
-                <div class="package-details">
+                <div data-sb="ocultar" class="package-details">
                     <p class="highlight">PAQUETE CONTRATADO: SUPER PAQUETE ($8,500)</p>
                 </div>
-                <p class="highlight" style="margin-top:1rem;margin-bottom:0.5rem;">El paquete incluye:</p>
-                <ul>
+                <p data-sb="ocultar" class="highlight" style="margin-top:1rem;margin-bottom:0.5rem;">El paquete incluye:</p>
+                <ul data-sb="ocultar">
                     <li>Cobertura por <strong>Ceremonia religiosa y recepción</strong></li>
                     <li><strong>Fotografías del evento</strong> en alta resolución</li>
                     <li><strong>1 Película USB</strong> editada, musicalizada y titulada</li>
@@ -177,14 +177,14 @@
             </div>
         </div>
 
-        <hr class="divider">
+        <hr data-sb="paquete" class="divider">
 
         <div class="section">
             <h3 class="section-title">II. DATOS DEL EVENTO</h3>
             <div class="section-content">
                 <p><span class="highlight">Tipo de evento:</span> Boda</p>
                 <p><span class="highlight">Novios:</span> Juan Manuel Bernal Aguayo &amp; Gloria</p>
-                <p><span class="highlight">Fecha del evento:</span> Sábado 26 de Diciembre de 2026</p>
+                <p><span class="highlight">Fecha del evento:</span> <span data-sb="fecha">Sábado 26 de Diciembre de 2026</span></p>
 
                 <p style="margin-top:1rem;"><span class="highlight">Lugar de la Ceremonia:</span> Templo del Señor de Esquipulas</p>
                 <p style="margin-left:1.5rem;">C. de Esquipulas 106, Purísima de Bustos, Gto.</p>
@@ -199,8 +199,8 @@
         <hr class="divider">
 
         <div class="section">
-            <h3 class="section-title">III. CONDICIONES ECONÓMICAS</h3>
-            <div class="section-content">
+            <h3 data-sb="pagos-h" class="section-title">III. CONDICIONES ECONÓMICAS</h3>
+            <div data-sb="pagos" class="section-content">
                 <p class="highlight" style="margin-bottom:0.5rem;">Desglose del servicio:</p>
                 <div class="price-breakdown">
                     <p>Super Paquete Fotografía y Video: $8,500.00 MXN</p>
@@ -221,8 +221,8 @@
         <hr class="divider">
 
         <div class="section">
-            <h3 class="section-title">IV. FORMA DE ENTREGA</h3>
-            <div class="section-content">
+            <h3 data-sb="cond-h" class="section-title">IV. FORMA DE ENTREGA</h3>
+            <div data-sb="cond" class="section-content">
                 <p class="highlight" style="margin-bottom:0.5rem;">Entrega Digital:</p>
                 <ul style="margin-bottom:0.75rem;">
                     <li>Todo el material fotográfico y videográfico en formato digital</li>
@@ -242,8 +242,8 @@
         <hr class="divider">
 
         <div class="section">
-            <h3 class="section-title">V. OBLIGACIONES DEL PRESTADOR</h3>
-            <div class="section-content">
+            <h3 data-sb="ocultar" class="section-title">V. OBLIGACIONES DEL PRESTADOR</h3>
+            <div data-sb="ocultar" class="section-content">
                 <ol>
                     <li>Realizar la cobertura fotográfica y videográfica profesional del evento</li>
                     <li>Realizar edición profesional del material fotográfico y videográfico</li>
@@ -257,8 +257,8 @@
         <hr class="divider">
 
         <div class="section">
-            <h3 class="section-title">VI. OBLIGACIONES DEL CONTRATANTE</h3>
-            <div class="section-content">
+            <h3 data-sb="ocultar" class="section-title">VI. OBLIGACIONES DEL CONTRATANTE</h3>
+            <div data-sb="ocultar" class="section-content">
                 <ol>
                     <li>Liquidar el saldo pendiente a más tardar el 18 de Diciembre de 2026</li>
                     <li>Facilitar el acceso al Templo del Señor de Esquipulas y al Salón de Fiestas Karol</li>
@@ -272,8 +272,8 @@
         <hr class="divider">
 
         <div class="section">
-            <h3 class="section-title">VII. CLÁUSULAS ADICIONALES</h3>
-            <div class="section-content">
+            <h3 data-sb="ocultar" class="section-title">VII. CLÁUSULAS ADICIONALES</h3>
+            <div data-sb="ocultar" class="section-content">
                 <p class="text-justify" style="margin-bottom:0.5rem;">
                     <span class="highlight">1. MODIFICACIONES:</span> Cualquier modificación al presente contrato deberá ser acordada por ambas partes por escrito.
                 </p>
@@ -334,5 +334,62 @@
     <script src="visitas.js?v=1"></script>
 
 <script src="js/foro7-footer.js?v=1"></script>
+    <script>
+    // Contrato en línea: paquete, entregables, pagos, condiciones y fecha salen de Supabase
+    // (eventos + eventos_config.contrato + rpc pagos_de_evento). Lo escrito en el HTML queda solo como respaldo si la consulta falla.
+    (async function () {
+        const SLUG = 'boda-juan-manuel-gloria';
+        const SB = 'https://nzpujmlienzfetqcgsxz.supabase.co/rest/v1';
+        const K = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im56cHVqbWxpZW56ZmV0cWNnc3h6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ2ODYzMzYsImV4cCI6MjA5MDI2MjMzNn0.xl3lsb-KYj5tVLKTnzpbsdEGoV9ySnswH4eyRuyEH1s';
+        const H = { apikey: K, Authorization: 'Bearer ' + K };
+        try {
+            const ev = (await (await fetch(`${SB}/eventos?slug=eq.${SLUG}&select=id,fecha_evento&limit=1`, { headers: H })).json())[0];
+            if (!ev) return;
+            const cfg = await (await fetch(`${SB}/eventos_config?evento_id=eq.${ev.id}&select=seccion,datos`, { headers: H })).json();
+            const d = {}; cfg.forEach(r => d[r.seccion] = r.datos || {});
+            const ct = d.contrato; if (!ct || !ct.entregables) return;
+            const pagos = await (await fetch(`${SB}/rpc/pagos_de_evento`, { method: 'POST', headers: { ...H, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_slug: SLUG }) })).json();
+            if (!Array.isArray(pagos)) return;
+            const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+            const md = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+            const money = n => (n < 0 ? '&minus;' : '') + '$' + Math.abs(Number(n)).toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            const largo = f => { const t = new Date(f + 'T12:00:00').toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); return t.charAt(0).toUpperCase() + t.slice(1); };
+            const q = s => document.querySelectorAll(`[data-sb="${s}"]`);
+            const total = (ct.conceptos || []).reduce((s, c) => s + (Number(c.monto) || 0), 0);
+            const pagado = pagos.reduce((s, p) => s + Number(p.monto), 0), saldo = total - pagado;
+            const fLiq = new Date(ev.fecha_evento + 'T12:00:00'); fLiq.setDate(fLiq.getDate() - (ct.dias_liquidar || 0));
+            const fLiqTxt = largo(fLiq.toISOString().slice(0, 10)).replace(',', '').toLowerCase();
+            const ses = d.sesion && d.sesion.fecha && d.sesion.fecha !== 'N/A' ? 'el ' + largo(d.sesion.fecha).toLowerCase() : 'en fecha por definir';
+            const vars = { dias_liquidar: ct.dias_liquidar, fecha_liquidacion: fLiqTxt, sesion_fecha: ses };
+            const td = 'padding:8px 10px;border-bottom:1px solid #e5e5e5;', tdr = td + 'text-align:right;white-space:nowrap;';
+            const box = 'margin-top:12px;background:#fff8e1;border-left:4px solid #f9a825;padding:10px 15px;border-radius:6px;font-size:0.92em;';
+            const paqTit = `<div style="font-weight:700;font-size:1.1em;margin:6px 0 8px;">${esc((ct.paquete_nombre || '').toUpperCase())}${total ? ' &mdash; ' + money(total).replace('.00', '') : ''}</div>`;
+            const paquete = paqTit + (ct.cobertura ? `<p style="margin:0 0 8px;"><strong>Cobertura:</strong> ${esc(ct.cobertura)}</p>` : '') +
+                `<ul style="margin:0 0 0 1.2em;padding:0;line-height:1.6;">${ct.entregables.map(e => `<li>${esc(e)}</li>`).join('')}</ul>` +
+                (ct.nota_acuerdo ? `<div style="${box}">${md(ct.nota_acuerdo)}</div>` : '');
+            const tabla = `<table style="width:100%;border-collapse:collapse;margin:8px 0;"><thead><tr><th style="${td}text-align:left;">Concepto</th><th style="${tdr}">Monto</th></tr></thead><tbody>` +
+                (ct.conceptos || []).map(c => `<tr><td style="${td}">${esc(c.concepto)}</td><td style="${tdr}">${c.monto ? money(c.monto) : 'Incluido'}</td></tr>`).join('') +
+                `<tr style="font-weight:700;background:#f5f5f5;"><td style="${td}">TOTAL</td><td style="${tdr}">${total ? money(total) : 'Por definir'}</td></tr>` +
+                pagos.map(p => `<tr><td style="${td}">&#9989; ${esc(p.concepto)}${p.fecha ? ' &mdash; ' + esc(largo(p.fecha).replace(',', '').toLowerCase()) : ''}</td><td style="${tdr}">&minus;${money(p.monto)}</td></tr>`).join('') +
+                (total ? `<tr style="font-weight:700;background:${saldo > 0 ? '#fff3e0' : '#e8f5e9'};"><td style="${td}">${saldo > 0 ? '&#9203; Saldo restante' : '&#9989; Liquidado'}</td><td style="${tdr}">${money(Math.max(saldo, 0))}</td></tr>` : '') + `</tbody></table>` +
+                `<p style="margin:8px 0 0;font-size:0.92em;color:#555;">${!total ? 'Monto por definir.' : saldo > 0 ? (pagado ? `Con el anticipo de ${money(pagado)} <strong>la fecha ya queda apartada</strong>. ` : '') + (ct.dias_liquidar ? `El saldo se liquida <strong>${ct.dias_liquidar} días antes del evento: a más tardar el ${fLiqTxt}</strong>.` : 'El saldo se liquida <strong>a más tardar el día del evento</strong>.') : '<strong>Contrato liquidado.</strong> ¡Gracias!'}</p>`;
+            const conds = (ct.condiciones || []).length ? `<ul style="margin:0 0 0 1.2em;padding:0;line-height:1.6;">${ct.condiciones.map(c => `<li>${md(c).replace(/\{(\w+)\}/g, (_, k) => esc(vars[k] ?? ''))}</li>`).join('')}</ul>` : '';
+            const put = (sel, html) => { const els = q(sel); if (!els.length) return false; els[0].innerHTML = html; els[0].style.display = ''; for (let i = 1; i < els.length; i++) els[i].style.display = 'none'; return true; };
+            // Encabezados: título uniforme; si una sección no tiene contenido aparte, el contenido va tras su encabezado
+            const head = (k, t, html) => { const hs = q(k + '-h'); hs.forEach((h, i) => { if (i) h.style.display = 'none'; else h.textContent = t; });
+                if (!put(k, html) && hs[0]) hs[0].insertAdjacentHTML('afterend', `<div data-sb="${k}">${html}</div>`); };
+            head('paquete', 'Paquete Contratado', paquete);
+            head('pagos', 'Desglose de Pagos', tabla);
+            head('cond', 'Términos y Condiciones', conds);
+            // Secciones sin lugar en el respaldo: se encadenan tras la anterior visible
+            const after = (k, html, ref) => { if (!q(k).length && ref) ref.insertAdjacentHTML('afterend', `<div data-sb="${k}">${html}</div>`); };
+            if (!q('paquete').length) { const p = q('pagos')[0]; if (p) p.insertAdjacentHTML('beforebegin', `<div data-sb="paquete">${paquete}</div>`); }
+            after('pagos', `<h3>Desglose de Pagos</h3>${tabla}`, q('paquete')[0]);
+            after('cond', `<h3>Términos y Condiciones</h3>${conds}`, q('pagos')[0]);
+            q('ocultar').forEach(el => el.style.display = 'none');
+            q('fecha').forEach(el => el.textContent = largo(ev.fecha_evento));
+        } catch (e) { console.warn('contrato: sin datos en línea, se muestra el respaldo', e); }
+    })();
+    </script>
 </body>
 </html>
