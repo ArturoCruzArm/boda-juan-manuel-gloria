@@ -168,9 +168,11 @@
     document.addEventListener('DOMContentLoaded', function() {
         sbLoad(false);
         setInterval(function() {
+            if (document.hidden) return;
             var open = window.modalOpen ||
                 document.querySelector('.modal[style*="block"],.modal.active,.modal.show,#photoModal[style*="flex"],#photoModal[style*="block"]');
             if (!open) sbLoad(true);
-        }, 30000);
+        }, 120000); // Disk IO: antes 30 s y aun con pestana oculta
+        document.addEventListener("visibilitychange", function() { if (!document.hidden) sbLoad(true); });
     });
 })();
